@@ -17,3 +17,13 @@
     2017-05-02 22:06:25,212 [main] WARN  org.apache.pig.PigServer - ATS is disabled since yarn.timeline-
     service.enabled set to false
     grunt> 
+
+### Load the Data
+
+Pick your favorite provided dataset. Us, we like the movies_data set, so we're going to use that one. If you choose to use a different, just replace movies_data.csv with your chosen dataset. 
+
+    grunt> movies = LOAD '~/movies_data.csv' USING PigStorage(',') AS (id,name,year,rating,duration);
+
+PigStorage(',') is a built-in function. It is used to parse text data with an arbitrary delimiter, in this case a comma. 
+
+Now let's check out our data using the DUMP command. DUMP is similar to print in other programming languages. 
