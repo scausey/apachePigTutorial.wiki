@@ -47,7 +47,7 @@ Now let's check out our data using the DUMP command. DUMP is similar to print in
     Output(s):
     Successfully stored 27445 records in: "file:/tmp/temp-390076711/tmp-193006888"
 
-...And after a few more lines it begins printing the movie data!
+...and after a few more lines it begins printing the movie data!
 
     (1,The Nightmare Before Christmas,1993,3.9,4568)
     (2,The Mummy,1932,3.5,4388)
@@ -58,3 +58,23 @@ Now let's check out our data using the DUMP command. DUMP is similar to print in
     (7,Muriel's Wedding,1994,3.5,6323)
     (8,Mother's Boys,1994,3.4,5733)
     (9,Nosferatu: Original Version,1929,3.5,5651)
+
+### Filtering the Data
+
+Let's try finding the longest movie that a rating of 4. First filter the movies by rating, getting the movies with a rating greater than four.
+
+    grunt> moviesFour = FILTER movies BY (float)rating>=4.0;
+
+Then we order the movies by duration from longest to shortest
+
+    grunt> longest_movies = ORDER moviesFour BY duration DESC;
+
+After, get the first value.
+
+    long_movies = LIMIT longest_movies 1;
+
+Next dump that data and (hopefully) get this as output:
+
+    (2505,Rang De Basanti,2006,4.1,9999)
+
+    
