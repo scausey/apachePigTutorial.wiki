@@ -1,6 +1,6 @@
-###Installing Apache Pig
+### Installing Apache Pig
 
-###Start the Grunt interactive shell.
+### Start the Grunt interactive shell.
 
     $ pig -x local
     17/05/02 22:06:24 INFO pig.ExecTypeProvider: Trying ExecType : LOCAL
