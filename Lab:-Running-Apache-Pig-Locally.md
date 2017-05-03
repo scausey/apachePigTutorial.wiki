@@ -77,4 +77,44 @@ Next dump that data and (hopefully) get this as output:
 
     (2505,Rang De Basanti,2006,4.1,9999)
 
-    
+### Group Data then Aggregate It (Sound familiar?)
+
+List the ratings and the number of movies for each rating.
+
+    grouped_by_rating = group movies by rating;
+
+The `group` keyword rearranges movies with the same ratings to be next to each other.
+
+    grunt> count_by_rating = FOREACH grouped_by_rating GENERATE  group, COUNT(movies);
+
+Which results in this output where the first number is rating and the second is the number of movies with that rating.
+
+    (1.8,9)
+    (1.9,13)
+    (2.0,10)
+    (2.1,41)
+    (2.2,35)
+    (2.3,59)
+    (2.4,67)
+    (2.5,107)
+    (2.6,103)
+    (2.7,162)
+    (2.8,207)
+    (2.9,258)
+    (3.0,328)
+    (3.1,392)
+    (3.2,412)
+    (3.3,484)
+    (3.4,482)
+    (3.5,536)
+    (3.6,620)
+    (3.7,674)
+    (3.8,573)
+    (3.9,511)
+    (4.0,360)
+    (4.1,208)
+    (4.2,166)
+    (4.3,68)
+    (4.4,13)
+    (4.5,10)
+    (,20537)
