@@ -59,6 +59,10 @@ Now let's check out our data using the DUMP command. DUMP is similar to print in
     (8,Mother's Boys,1994,3.4,5733)
     (9,Nosferatu: Original Version,1929,3.5,5651)
 
+### Getting Rid of Duplicates
+
+    grunt> movies = DISTINCT movies;
+
 ### Filtering the Data
 
 Let's try finding the longest movie that a rating of 4. First filter the movies by rating, getting the movies with a rating greater than four.
