@@ -1,6 +1,6 @@
 ## Setting Up the Environment
 
-First, open Terminal then ssh into hadoop01, replacing <username> with your username.
+First, open Terminal then ssh into hadoop01, replacing username with your username.
  
     ssh <username>@hadoop01.dyndns.org
 
