@@ -1,4 +1,31 @@
-### Installing Apache Pig
+### Setting Up the Environment
+
+First, open Terminal then ssh into hadoop01.
+ 
+    ssh <username>@hadoop01.dyndns.org
+
+Next, we need to route a path to the Apache Pig files in my account. In your account, we need to route a path to the Apache Pig. Open the bashrc file in the text editor:
+
+    emacs -nw .bashrc
+
+Then, add the following lines to the end of it.
+
+    export PATH=$PATH:/home/scausey/pig-0.16.0/bin
+    export PIG_HOME=/home/scausey/pig-0.16.0
+    export PIG_CLASSPATH=$HADOOP_HOME/conf
+
+    JAVA_HOME=/usr/lib/jvm/default-java
+    export JAVA_HOME
+
+Now let's execute the contents of the bashrc file using the source command:
+
+    source  .bashrc
+
+At this point, you should be able to run Pig scripts and Pig's interactive shell, Grunt. To make sure you have sucessfully added the paths to your bashrc file, start Grunt.
+
+    pig -x local
+
+Pig scripts can be run locally or on Hadoop MapReduce. For sake of simplicity, we have not installed Hadoop, and this tutorial will be run locally. However, local mode will build a simulated MapReduce job running off of a local file on disk. In theory, this is equivalent to MapReduce even though it's not a "real" MapReduce job, and you shouldn't be able to tell the idfference from a user perspective. Also, local mode is great for development. 
 
 ### Start the Grunt interactive shell.
 
