@@ -17,7 +17,7 @@ Then, add the following lines to the end of it.
     JAVA_HOME=/usr/lib/jvm/default-java
     export JAVA_HOME
 
-Now let's execute the contents of the bashrc file using the source command:
+Save and exit emacs. Now let's execute the contents of the bashrc file using the source command:
 
     source  .bashrc
 
@@ -35,6 +35,7 @@ Output:
 Let's get our test data next. Copy movies_data.csv from /scausey into your folder:
 
     getcopy ../scausey/movies_data.csv
+    cp ../scausey/movies_data.csv ~/
 
 Make sure you have the data with the `ls` command -- we're going to need it for the next part.
 
@@ -69,7 +70,7 @@ Load the data:
 
     grunt> movies = LOAD 'movies_data.csv' USING PigStorage(',') AS (id,name,year,rating,duration);
 
-PigStorage() is a built-in function. It is used to parse text data, and takes an arbitrary delimiter. In our case our delimiter is a comma. 
+PigStorage() is a built-in function. It is used to parse text data and takes an arbitrary delimiter. In our case our delimiter is a comma. 
 
 Now let's check out our data using the DUMP command. DUMP is similar to print. 
 
@@ -106,7 +107,7 @@ Now let's check out our data using the DUMP command. DUMP is similar to print.
 
 ## Filtering Functions
 
-Let's look at two filtering functions, FILTER and DISTINCT. Feel free to call `DUMP movies` to see the results of each filter function!
+Let's look at two filtering functions, FILTER and DISTINCT. Feel free to call `DUMP variableName` to see the results of each filter function!
 
 FILTER is used to remove unwanted rows from a relation. Let's try getting movies with a rating greater than 4:
 
@@ -122,7 +123,7 @@ Let's try grouping the movies by rating, and then aggregating them by count (lik
 
 List the ratings and the number of movies for each rating:
 
-    grouped_by_rating = group movies by rating;
+    grouped_by_rating = GROUP movies BY rating;
 
 The `group` keyword rearranges movies with the same ratings to be next to each other.
 
