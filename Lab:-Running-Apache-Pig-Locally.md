@@ -21,7 +21,7 @@ Save and exit emacs. Now let's execute the contents of the bashrc file using the
 
     source  .bashrc
 
-Let's make sure the paths are set correctly by checking which version of Pig is installed.
+Verify that you can use Pig:
 
     pig -version
 
@@ -113,9 +113,56 @@ FILTER is used to remove unwanted rows from a relation. Let's try getting movies
 
     grunt> movies_rating_four = FILTER movies BY (float)rating>=4.0;
 
+Let's use FILTER some more. Try filtering movies released between 1950 and 1960:
+
+    grunt> movies_between_50_60 = FILTER movies by year>1950 and year<1960;
+
+Or filter movies that start with an A:
+
+    grunt> movies_starting_with_A = FILTER movies by name matches 'A.*';
+
+Or movies that have a duration greater than 2 hours:
+
+    grunt> movies_duration_2_hrs = FILTER movies by duration > 7200;
+
 DISTINCT is used to remove duplicate rows from a relation:
 
     grunt> movies = DISTINCT movies;
+
+### Debugging
+
+Both the DESCRIBE and ILLUSTRATE commands are useful for debugging. DESCRIBE is used to view the schema of a relation/alias. 
+
+    grunt> DESCRIBE movies;
+
+ILLUSTRATE outputs the step-by-step execution of a series of statements.
+
+    grunt> ILLUSTRATE movies_duration_2_hrs;    
+
+The output:
+
+    --------------------------------------------------------------------------------------------------------------
+    --------------------------
+    | movies     | id:bytearray     | name:bytearray                  | year:bytearray     | rating:bytearray     
+    | duration:bytearray     | 
+    --------------------------------------------------------------------------------------------------------------
+    --------------------------
+    |            | 206              | The Thief of Bagdad             | 1924               | 3.3                  
+    | 8921                   | 
+    |            | 444              | The Brother from Another Planet | 1984               | 3.2                  
+    | 6567                   | 
+    --------------------------------------------------------------------------------------------------------------
+    --------------------------
+    --------------------------------------------------------------------------------------------------------------
+    -----------------------------
+    | movies_duration_2_hrs     | id:bytearray     | name:bytearray      | year:bytearray     | rating:bytearray     
+    | duration:bytearray     | 
+    --------------------------------------------------------------------------------------------------------------
+    -----------------------------
+    |                           | 206              | The Thief of Bagdad | 1924               | 3.3                  
+    | 8921                   | 
+    --------------------------------------------------------------------------------------------------------------
+    -----------------------------
 
 ## Grouping and Joining the Data (sound familiar?)
 
@@ -161,6 +208,4 @@ GENERATE makes the group (in this case the ratings) a new variable of the table 
     (4.5,10)
     (,20537)
 
-## Challenge!
-
-Can you find the longest movie that has a rating of less than 2 and dump just that row?
+Can you find the longest movie that has a rating of less than 2 and dump just that row (hint: check out the documentation for LIMIT)?
