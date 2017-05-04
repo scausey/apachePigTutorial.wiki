@@ -64,6 +64,24 @@ Output:
 
 Pig scripts can be run locally or on Hadoop MapReduce. For sake of simplicity, we have not installed Hadoop, and this tutorial will be run locally. However, local mode will build a simulated MapReduce job running off of a local file on disk. In theory, this is equivalent to MapReduce even though it's not a "real" MapReduce job, and you shouldn't be able to tell the difference from a user perspective. Also, local mode is great for development. 
 
+## Data Model Types
+
+No need to enter anything into Grunt just yet. Here are examples of three of the data types we discussed in our presentation. 
+
+Tuples are just like a row in a table and fields are separated by commas.
+
+    (49539,'The Magic Crystal',2013,3.7,4561)
+
+Bags are an unordered collection of tuples:
+    
+    { (49382, 'Final Offer'), (49385, 'Delete') }
+
+Maps are <key,value> pairs. Key and value are joined together using #. Below is a map that has two keys (name and year) that have values "The Magic Crystal" and 2013. 
+
+    ['name'#'The Magic Crystal', 'year'#2013]
+
+Now let's check out Grunt.
+
 ## Load the Data
 
 Load the data:
@@ -164,7 +182,24 @@ The output:
     --------------------------------------------------------------------------------------------------------------
     -----------------------------
 
-## Grouping and Joining the Data (sound familiar?)
+Note how before we filter for movies with a duration greater than 7000 seconds, "The Brother From Another Planet" is included. After we filter, it is no longer included. 
+
+## FOREACH
+
+FOREACH gives a simple way to apply transformations based on columns. Movie durations are in seconds right now but let's try listing the movie names and durations in minutes:
+
+    grunt> movie_duration = FOREACH movies GENERATE name, (double)(duration/60);
+
+This generates a new alias that has the list of movies and it's duration in minutes. Check the results using the DUMP command.
+
+## LIMIT
+
+If you only want a limited number of results from a relation, use the LIMIT keyword:
+
+    grunt> top_10_movies = LIMIT movies 10;
+    grunt> DUMP top_10_movies;
+
+## Grouping and Joining the Data
 
 Let's try grouping the movies by rating, and then aggregating them by count (like when we used MapReduce to get word count of books!).
 
@@ -208,4 +243,4 @@ GENERATE makes the group (in this case the ratings) a new variable of the table 
     (4.5,10)
     (,20537)
 
-Can you find the longest movie that has a rating of less than 2 and dump just that row (hint: check out the documentation for LIMIT)?
+Can you find the longest movie that has a rating of less than 2 and dump just that row?
