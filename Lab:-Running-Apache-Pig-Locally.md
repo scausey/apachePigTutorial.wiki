@@ -34,7 +34,7 @@ Output:
 
 Let's get our test data next. Copy movies_data.csv from /scausey into your folder:
 
-    getcopy ../scausey/movies_data.csv
+    cp ../scausey/movies_data.csv .
     cp ../scausey/movies_data.csv ~/
 
 Make sure you have the data with the `ls` command -- we're going to need it for the next part.
