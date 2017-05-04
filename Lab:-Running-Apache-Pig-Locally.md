@@ -242,4 +242,4 @@ GENERATE makes the group (in this case the ratings) a new variable of the table 
     (4.5,10)
     (,20537)
 
-Can you find the longest movie that has a rating of less than 2 and dump just that row?
+Can you find the longest movie that has a rating of less than 2 and dump just that row? Hint: use 
