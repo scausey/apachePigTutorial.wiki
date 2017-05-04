@@ -1,6 +1,6 @@
-### Setting Up the Environment
+## Setting Up the Environment
 
-First, open Terminal then ssh into hadoop01.
+First, open Terminal then ssh into hadoop01, replacing <username> with your username.
  
     ssh <username>@hadoop01.dyndns.org
 
@@ -21,39 +21,57 @@ Now let's execute the contents of the bashrc file using the source command:
 
     source  .bashrc
 
-At this point, you should be able to run Pig scripts and Pig's interactive shell, Grunt. To make sure you have sucessfully added the paths to your bashrc file, start Grunt.
+Let's make sure the paths are set correctly by checking which version of Pig is installed.
+
+    pig -version
+
+Output:
+
+    Apache Pig version 0.16.0 (r1746530) 
+    compiled Jun 01 2016, 23:09:59
+
+## Get a Copy of the Test Data
+
+Let's get our test data next. Copy movies_data.csv from /scausey into your folder:
+
+    getcopy ../scausey/movies_data.csv
+
+Make sure you have the data with the `ls` command -- we're going to need it for the next part.
+
+## Running Pig
+
+Let's try running some function on the data. Let's start Pig's interactive shell, Grunt:
 
     pig -x local
 
-Pig scripts can be run locally or on Hadoop MapReduce. For sake of simplicity, we have not installed Hadoop, and this tutorial will be run locally. However, local mode will build a simulated MapReduce job running off of a local file on disk. In theory, this is equivalent to MapReduce even though it's not a "real" MapReduce job, and you shouldn't be able to tell the idfference from a user perspective. Also, local mode is great for development. 
+Output:
 
-### Start the Grunt interactive shell.
-
-    $ pig -x local
-    17/05/02 22:06:24 INFO pig.ExecTypeProvider: Trying ExecType : LOCAL
-    17/05/02 22:06:24 INFO pig.ExecTypeProvider: Picked LOCAL as the ExecType
-    2017-05-02 22:06:24,980 [main] INFO  org.apache.pig.Main - Apache Pig version 0.16.0 (r1746530) compiled Jun 
-    01 2016, 23:09:59
-    2017-05-02 22:06:24,980 [main] INFO  org.apache.pig.Main - Logging error messages to: 
-    /home/scausey/pig_1493777184978.log
-    2017-05-02 22:06:24,997 [main] INFO  org.apache.pig.impl.util.Utils - Default bootup file 
-    /home/scausey/.pigbootup not found
-    2017-05-02 22:06:25,173 [main] INFO  org.apache.pig.backend.hadoop.executionengine.HExecutionEngine - 
-    Connecting to hadoop file system at: file:///
-    2017-05-02 22:06:25,212 [main] INFO  org.apache.pig.PigServer - Pig Script ID for the session: 
-    2017-05-02 22:06:25,212 [main] WARN  org.apache.pig.PigServer - ATS is disabled since yarn.timeline-
+    17/05/03 20:14:40 INFO pig.ExecTypeProvider: Trying ExecType : LOCAL
+    17/05/03 20:14:40 INFO pig.ExecTypeProvider: Picked LOCAL as the ExecType
+    2017-05-03 20:14:40,914 [main] INFO  org.apache.pig.Main - Apache Pig version 0.16.0 (r1746530) compiled Jun 01 
+    2016, 23:09:59
+    2017-05-03 20:14:40,914 [main] INFO  org.apache.pig.Main - Logging error messages to: 
+    /home/scausey/pig_1493856880913.log
+    2017-05-03 20:14:40,930 [main] INFO  org.apache.pig.impl.util.Utils - Default bootup file /home/scausey/.pigbootup 
+    not found
+    2017-05-03 20:14:41,107 [main] INFO  org.apache.pig.backend.hadoop.executionengine.HExecutionEngine - Connecting 
+    to hadoop file system at: file:///
+    2017-05-03 20:14:41,142 [main] INFO  org.apache.pig.PigServer - Pig Script ID for the session: 
+    2017-05-03 20:14:41,142 [main] WARN  org.apache.pig.PigServer - ATS is disabled since yarn.timeline-
     service.enabled set to false
     grunt> 
 
-### Load the Data
+Pig scripts can be run locally or on Hadoop MapReduce. For sake of simplicity, we have not installed Hadoop, and this tutorial will be run locally. However, local mode will build a simulated MapReduce job running off of a local file on disk. In theory, this is equivalent to MapReduce even though it's not a "real" MapReduce job, and you shouldn't be able to tell the difference from a user perspective. Also, local mode is great for development. 
 
-Pick your favorite provided dataset. Us, we like the movies_data set, so we're going to use that one. If you choose to use a different, just replace movies_data.csv with your chosen dataset. 
+## Load the Data
+
+Load the data:
 
     grunt> movies = LOAD 'movies_data.csv' USING PigStorage(',') AS (id,name,year,rating,duration);
 
-PigStorage(',') is a built-in function. It is used to parse text data with an arbitrary delimiter, in this case, a comma. 
+PigStorage() is a built-in function. It is used to parse text data, and takes an arbitrary delimiter. In our case our delimiter is a comma. 
 
-Now let's check out our data using the DUMP command. DUMP is similar to print in other programming languages. 
+Now let's check out our data using the DUMP command. DUMP is similar to print. 
 
     grunt> DUMP movies;
     
@@ -74,7 +92,7 @@ Now let's check out our data using the DUMP command. DUMP is similar to print in
     Output(s):
     Successfully stored 27445 records in: "file:/tmp/temp-390076711/tmp-193006888"
 
-...and after a few more lines it begins printing the movie data!
+...and after a few more lines it begins printing the movie data set!
 
     (1,The Nightmare Before Christmas,1993,3.9,4568)
     (2,The Mummy,1932,3.5,4388)
@@ -86,31 +104,23 @@ Now let's check out our data using the DUMP command. DUMP is similar to print in
     (8,Mother's Boys,1994,3.4,5733)
     (9,Nosferatu: Original Version,1929,3.5,5651)
 
-### Getting Rid of Duplicates
+## Filtering Functions
+
+Let's look at two filtering functions, FILTER and DISTINCT. Feel free to call `DUMP movies` to see the results of each filter function!
+
+FILTER is used to remove unwanted rows from a relation. Let's try getting movies with a rating greater than 4:
+
+    grunt> movies_rating_four = FILTER movies BY (float)rating>=4.0;
+
+DISTINCT is used to remove duplicate rows from a relation:
 
     grunt> movies = DISTINCT movies;
 
-### Filtering the Data
+## Grouping and Joining the Data (sound familiar?)
 
-Let's try finding the longest movie that a rating of 4. First filter the movies by rating, getting the movies with a rating greater than four.
+Let's try grouping the movies by rating, and then aggregating them by count (like when we used MapReduce to get word count of books!).
 
-    grunt> moviesFour = FILTER movies BY (float)rating>=4.0;
-
-Then we order the movies by duration from longest to shortest
-
-    grunt> longest_movies = ORDER moviesFour BY duration DESC;
-
-After, get the first value.
-
-    long_movies = LIMIT longest_movies 1;
-
-Next dump that data and (hopefully) get this as output:
-
-    (2505,Rang De Basanti,2006,4.1,9999)
-
-### Group Data then Aggregate It (Sound familiar?)
-
-List the ratings and the number of movies for each rating.
+List the ratings and the number of movies for each rating:
 
     grouped_by_rating = group movies by rating;
 
@@ -118,7 +128,7 @@ The `group` keyword rearranges movies with the same ratings to be next to each o
 
     grunt> count_by_rating = FOREACH grouped_by_rating GENERATE  group, COUNT(movies);
 
-Which results in this output where the first number is rating and the second is the number of movies with that rating.
+GENERATE makes the group (in this case the ratings) a new variable of the table count_by_rating. COUNT() counts the number of movies in each group using the FOREACH loop. When you dump count_by_rating, it should result in this output:
 
     (1.8,9)
     (1.9,13)
@@ -149,3 +159,7 @@ Which results in this output where the first number is rating and the second is 
     (4.4,13)
     (4.5,10)
     (,20537)
+
+## Challenge!
+
+Can you find the longest movie that has a rating of less than 2 and dump just that row?
