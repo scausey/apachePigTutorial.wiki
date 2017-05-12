@@ -1,3 +1,5 @@
+# Mini-lab: Running Apache Pig Locally
+
 ## Setting Up the Environment
 
 First, open Terminal then ssh into hadoop01, replacing username with your username.
