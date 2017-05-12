@@ -1,4 +1,4 @@
-# Mini-lab: Running Apache Pig Locally
+## Mini-lab: Running Apache Pig Locally
 
 ## Setting Up the Environment
 
